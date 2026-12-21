@@ -1,0 +1,46 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE = "bansal90/dishvision"
+        EC2_HOST = "16.192.141.222"
+    }
+
+    stages {
+        stage('Build Image') {
+            steps {
+                sh 'docker build -t $IMAGE:latest .'
+            }
+        }
+
+        stage('Push to Docker Hub') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub-creds',
+                                 usernameVariable: 'DH_USER',
+                                 passwordVariable: 'DH_PASS')]) {
+                    sh '''
+                        echo "$DH_PASS" | docker login -u "$DH_USER" --password-stdin
+                        docker push $IMAGE:latest
+                    '''
+                }
+            }
+        }
+
+        stage('Deploy to EC2') {
+            steps {
+                sshagent(credentials: ['ec2-key']) {
+                    sh '''
+                        ssh -o StrictHostKeyChecking=no ubuntu@$EC2_HOST "
+                            sudo docker pull $IMAGE:latest &&
+                            sudo docker rm -f dishvision-app || true &&
+                            sudo docker run -d --name dishvision-app --restart unless-stopped \
+                              -p 80:5000 \
+                              -e GROQ_API_KEY=YOUR_GROQ_KEY \
+                              $IMAGE:latest
+                        "
+                    '''
+                }
+            }
+        }
+    }
+}
