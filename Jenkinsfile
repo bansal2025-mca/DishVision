@@ -28,6 +28,10 @@ pipeline {
 
         stage('Deploy to EC2') {
             steps {
+                withCredentials([string(
+                credentialsId: 'groq-api-key',
+                variable: 'GROQ_API_KEY'
+            )]){
                 sshagent(credentials: ['ec2-key']) {
                     sh '''
                         ssh -o StrictHostKeyChecking=no ubuntu@$EC2_HOST "
@@ -39,6 +43,7 @@ pipeline {
                               $IMAGE:latest
                         "
                     '''
+                    }
                 }
             }
         }
