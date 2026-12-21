@@ -28,7 +28,7 @@ def analyze_food_image(base64_image, mime_type, language):
 
 IMPORTANT: Give the entire response in {language} language.
 
-Analyze this food image carefully and provide a complete recipe.
+Analyze this food image carefully and provide a complete recipe.Keep it concise: at most 8 ingredients, 6 instruction steps and 3 tips.
 
 Please respond in the following JSON format ONLY (no extra text):
 
@@ -73,7 +73,7 @@ Please respond in the following JSON format ONLY (no extra text):
             }
         ],
         # max_tokens=2048,
-        max_tokens=4096,
+        max_tokens=900,
         temperature=0.7
     )
 
