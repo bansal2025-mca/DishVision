@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         IMAGE = "bansal90/dishvision"
-        EC2_HOST = "16.16.70.118"
+        EC2_HOST = "16.16.219.189"
     }
 
     stages {
@@ -39,7 +39,11 @@ pipeline {
                             sudo docker rm -f dishvision-app || true &&
                             sudo docker run -d --name dishvision-app --restart unless-stopped \
                               -p 80:5000 \
+<<<<<<< HEAD
                               -e GROQ_API_KEY=$YOUR_GROQ_KEY \
+=======
+                              -e GROQ_API_KEY=$GROQ_API_KEY \
+>>>>>>> 5c19d5c (Update EC2 public IP)
                               $IMAGE:latest
                         "
                     '''
