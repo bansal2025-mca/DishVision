@@ -39,11 +39,11 @@ pipeline {
                             sudo docker rm -f dishvision-app || true &&
                             sudo docker run -d --name dishvision-app --restart unless-stopped \
                               -p 80:5000 \
-<<<<<<< HEAD
-                              -e GROQ_API_KEY=$YOUR_GROQ_KEY \
-=======
+
+                            -e GROQ_API_KEY=$YOUR_GROQ_KEY \
+
                               -e GROQ_API_KEY=$GROQ_API_KEY \
->>>>>>> 5c19d5c (Update EC2 public IP)
+
                               $IMAGE:latest
                         "
                     '''
