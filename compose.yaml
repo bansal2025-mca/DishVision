@@ -1,0 +1,10 @@
+services:
+  dishvision:
+    build: .
+    image: bansal90/dishvision:v3
+    container_name: dishvision-app
+    ports:
+      - "5001:5000"
+    env_file:
+      - .env
+    restart: unless-stopped

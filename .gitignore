@@ -1,1 +1,8 @@
 .env
+__pycache__
+
+terraform.tfvars
+*.tfstate
+*.tfstate.*
+.terraform/
+terraform/dishvision-key-new
