@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         IMAGE = "bansal90/dishvision"
-        EC2_HOST = "13.61.133.34"
+        EC2_HOST = "16.192.36.249"
     }
 
     stages {
