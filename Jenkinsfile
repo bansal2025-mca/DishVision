@@ -25,28 +25,20 @@ pipeline {
                 }
             }
         }
-
         stage('Deploy to EC2') {
             steps {
-                withCredentials([string(
-                credentialsId: 'groq-api-key',
-                variable: 'GROQ_API_KEY'
-            )]){
-                sshagent(credentials: ['ec2-key']) {
-                    sh '''
-                        ssh -o StrictHostKeyChecking=no ubuntu@$EC2_HOST "
-                            sudo docker pull $IMAGE:latest &&
-                            sudo docker rm -f dishvision-app || true &&
-                            sudo docker run -d --name dishvision-app --restart unless-stopped \
-                              -p 80:5000 \
-
-                            -e GROQ_API_KEY=$YOUR_GROQ_KEY \
-
-                              -e GROQ_API_KEY=$GROQ_API_KEY \
-
-                              $IMAGE:latest
-                        "
-                    '''
+                withCredentials([string(credentialsId: 'groq-api-key', variable: 'GROQ_API_KEY')]) {
+                    sshagent(credentials: ['ec2-key']) {
+                        sh '''
+                            ssh -o StrictHostKeyChecking=no ubuntu@$EC2_HOST "
+                                sudo docker pull $IMAGE:latest &&
+                                sudo docker rm -f dishvision-app || true &&
+                                sudo docker run -d --name dishvision-app --restart unless-stopped \
+                                  -p 80:5000 \
+                                  -e GROQ_API_KEY=$GROQ_API_KEY \
+                                  $IMAGE:latest
+                            "
+                        '''
                     }
                 }
             }
